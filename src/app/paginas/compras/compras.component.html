@@ -1,0 +1,43 @@
+<div class="historial-container">
+
+  <h2 class="historial-title">Mis Compras</h2>
+
+  <!-- Spinner de carga -->
+  <div *ngIf="cargando" class="spinner-wrapper">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p>Cargando historial...</p>
+  </div>
+
+  <!-- Cartel si no hay compras -->
+  <div *ngIf="!cargando && compras.length === 0" class="empty-wrapper">
+    <div *ngIf="error; else sinCompras" class="alert-error">
+      {{ error }}
+    </div>
+    <ng-template #sinCompras>
+      <div class="alert-empty">
+        <i class="bi bi-bag-check-fill"></i>
+        <span>No has realizado compras aún.</span>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Lista de compras -->
+  <div *ngIf="!cargando && compras.length > 0" class="cards-grid">
+    <div class="compra-card" *ngFor="let c of compras">
+      <div class="compra-header">
+        <div class="compra-info">
+          <i class="bi bi-cart3 compra-icon"></i>
+          <div>
+            <h5 class="compra-title">Compra #{{ c.id_compra }}</h5>
+            <span class="compra-fecha">{{ c.fecha | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+        </div>
+        <span class="compra-total">$ {{ c.total | number:'1.2-2' }}</span>
+      </div>
+      <div class="compra-actions">
+        <a class="btn-ticket" [routerLink]="['/ticket', c.id_compra]">Ver Ticket</a>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,335 @@
+/* CONTENEDOR GENERAL */
+.product-list-container {
+  padding: 80px 22px 22px; /* ⬅️ padding-top aumentado para igualar la separación del nav */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.titulo-catalogo {
+  font-size: 28px;
+  font-weight: 800;
+  color: #c28a00 !important;
+  text-align: center;
+}
+
+/* GRID DE CARDS */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 330px));
+  gap: 30px;
+  justify-content: center;
+  justify-items: center;
+  margin-top: 30px;
+}
+
+/* CARD */
+.card-new {
+  width: 330px;
+  background: #f7eab8;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+  cursor: pointer;
+  transition: transform .28s, box-shadow .28s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-new:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 18px 48px rgba(0,0,0,0.2);
+}
+
+/* IMG WRAPPER */
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s, filter .4s, opacity .4s;
+}
+
+.card-new:hover .card-img {
+  transform: scale(1.06);
+  filter: brightness(1.03) contrast(1.02);
+}
+
+/* DESTELLO */
+.img-glint {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.25) 50%, transparent 100%);
+  transform: rotate(25deg) translateX(-120%);
+  opacity: 0;
+  transition: transform .9s, opacity .5s;
+  pointer-events: none;
+}
+
+.card-new:hover .img-glint {
+  transform: rotate(25deg) translateX(220%);
+  opacity: 1;
+}
+
+/* CONTENIDO */
+.card-content {
+  padding: 18px;
+  background: #fff2c9;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #352b09;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #555;
+}
+
+/* PRECIOS */
+.card-price {
+  margin-top: 6px;
+}
+
+.precio-tachado {
+  font-size: 16px;
+  color: #8a0000;
+  text-decoration: line-through;
+}
+
+.precio-oferta {
+  font-size: 24px;
+  font-weight: 900;
+  color: #b40000;
+}
+
+/* ACCIONES */
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.btn-card {
+  flex: 1;
+  padding: 10px;
+  background: linear-gradient(45deg, #caa24b, #d3a63f);
+  border: none;
+  color: white;
+  font-weight: 800;
+  border-radius: 8px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s, background .2s;
+}
+
+.btn-card:hover {
+  transform: scale(1.06);
+  background: linear-gradient(45deg, #b68f3f, #c29533);
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+}
+
+/* ❤️ CORAZÓN SIN CUADRADO */
+.btn-fav {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0;
+  cursor: pointer;
+  outline: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-fav img {
+  width: 36px;
+  height: 36px;
+  transition: transform .18s;
+}
+
+.btn-fav img.activo {
+  filter: invert(28%) sepia(98%) saturate(7482%) hue-rotate(357deg);
+}
+
+.btn-fav:hover img {
+  transform: scale(1.12);
+}
+
+/* DETALLE DE PRODUCTO */
+.ficha-producto-v2 {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff6d7;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+}
+
+.ficha-header-v2 .volver {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #b98100;
+  margin-bottom: 20px;
+}
+
+.ficha-top {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ficha-imagen-v2 img {
+  width: 380px;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.16);
+}
+
+.ficha-info-derecha {
+  flex: 1;
+  min-width: 320px;
+}
+
+.titulo-detalle {
+  font-size: 32px;
+  font-weight: 900;
+  color: #3a2c09;
+}
+
+.texto-descripcion {
+  margin: 16px 0;
+  font-size: 16px;
+  color: #555;
+}
+
+/* NUEVO PRECIO DETALLE */
+.precio-detalle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.precio-detalle-oferta {
+  font-size: 32px;
+  font-weight: 900;
+  color: #b40000;
+}
+
+.precio-detalle-tachado {
+  font-size: 20px;
+  color: #8a0000;
+  text-decoration: line-through;
+}
+
+.cuotas {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #333;
+}
+
+.btn.comprar {
+  margin-top: 16px;
+  padding: 14px 20px;
+  font-size: 18px;
+  font-weight: 800;
+  background: #d6a743;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: transform .18s, background .2s;
+}
+
+.btn.comprar:hover {
+  transform: scale(1.05);
+  background: #bf922f;
+}
+
+.ficha-datos-v2 {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 2px solid #e8d8a6;
+}
+
+.titulo-detalle-black {
+  font-size: 22px;
+  font-weight: 900;
+  color: #000 !important;
+}
+
+.ficha-datos-v2 ul {
+  padding-left: 14px;
+}
+
+.ficha-datos-v2 li {
+  margin-bottom: 8px;
+  color: #000000;
+}
+
+/* RESPONSIVE */
+@media (max-width: 520px) {
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+  .card-new {
+    width: 92%;
+  }
+  .card-img {
+    height: 240px;
+  }
+  .ficha-top {
+    flex-direction: column;
+    align-items: center;
+  }
+  .ficha-imagen-v2 img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+
+.filtros-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-filtro {
+  padding: 6px 14px;
+  border: 1px solid #c28a00;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  font-weight: 700;
+  color: #352b09;
+  transition: all .2s;
+}
+
+.btn-filtro:hover {
+  background: #c28a00;
+  color: white;
+}
+
+.btn-filtro.activo {
+  background: #c28a00;
+  color: white;
+}
+

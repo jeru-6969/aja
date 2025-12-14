@@ -1,0 +1,97 @@
+<main class="ponele">
+
+  <!-- CARRUSEL -->
+  <div id="carouselExampleIndicators" class="carousel slide carrusel" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+        aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+        aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+        aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner fotocarrusel">
+      
+      <!-- SLIDE 1: PRODUCTOS -->
+      <div class="carousel-item active position-relative">
+        <img src="assets/carrusel1.jpg" class="d-block w-100" alt="Productos">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center">
+          <h2 class="fw-bold">¿Conocés nuestros productos?</h2>
+          <a href="/productos" class="btn btn-carrusel mt-3">Ver Productos</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: OFERTAS -->
+      <div class="carousel-item position-relative">
+        <img src="assets/carrusel2.jpg" class="d-block w-100" alt="Ofertas">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center">
+          <h2 class="fw-bold">¡No te pierdas nuestras ofertas!</h2>
+          <a href="/ofertas" class="btn btn-carrusel mt-3">Ver Ofertas</a>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: NOVEDADES -->
+      <div class="carousel-item position-relative">
+        <img src="assets/carrusel3.jpg" class="d-block w-100" alt="Novedades">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center">
+          <h2 class="fw-bold">Descubrí nuestras novedades</h2>
+          <a href="/novedades" class="btn btn-carrusel mt-3">Ver Novedades</a>
+        </div>
+      </div>
+
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+      data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+      data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <!-- SECCIÓN DE CARDS DESTACADAS -->
+  <div class="container mt-4">
+    <div class="row g-4">
+      <!-- CARD 1 -->
+      <div class="col-md-4">
+        <a href="/productos" class="text-decoration-none">
+          <div class="card shadow position-relative">
+            <img src="assets/mueble1.jpg" class="card-img" alt="Muebles">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+                 style="background: rgba(0,0,0,0.4);">
+              <h2 class="text-white fw-bold">MUEBLES</h2>
+            </div>
+          </div>
+        </a>
+      </div>
+      <!-- CARD 2 -->
+      <div class="col-md-4">
+        <a href="/ofertas" class="text-decoration-none">
+          <div class="card shadow position-relative">
+            <img src="assets/mueble2.jpg" class="card-img" alt="Ofertas">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+                 style="background: rgba(0,0,0,0.4);">
+              <h2 class="text-white fw-bold">OFERTAS</h2>
+            </div>
+          </div>
+        </a>
+      </div>
+      <!-- CARD 3 -->
+      <div class="col-md-4">
+        <a href="/novedades" class="text-decoration-none">
+          <div class="card shadow position-relative">
+            <img src="assets/mueble3.jpg" class="card-img" alt="Novedades">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+                 style="background: rgba(0,0,0,0.4);">
+              <h2 class="text-white fw-bold">NOVEDADES</h2>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</main>

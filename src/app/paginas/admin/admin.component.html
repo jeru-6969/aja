@@ -1,0 +1,117 @@
+<div class="admin-panel">
+
+  <h2 class="titulo">⚡ Panel de administrador</h2>
+
+  <!-- FORMULARIO -->
+  <form [formGroup]="formulario" (ngSubmit)="guardar()" class="formulario-panel">
+
+    <!-- 🔵 FILA SUPERIOR (DATOS PRINCIPALES + OPCIONES AVANZADAS) -->
+    <div class="fila-superior">
+
+      <!-- 🟦 DATOS PRINCIPALES -->
+      <div class="card-form mitad">
+        <h3 class="card-titulo">Datos Principales</h3>
+        <div class="campo">
+          <label>Nombre *</label>
+          <input formControlName="nombre" placeholder="Nombre del producto" />
+        </div>
+        <div class="campo">
+          <label>Precio *</label>
+          <input formControlName="precio" type="number" placeholder="$" />
+        </div>
+        <div class="campo">
+          <label>Stock *</label>
+          <input formControlName="stock" type="number" placeholder="Cantidad disponible" />
+        </div>
+        <div class="campo">
+          <label>Descripción *</label>
+          <textarea formControlName="descripcion" rows="3" placeholder="Descripción del producto"></textarea>
+        </div>
+      </div>
+
+      <!-- 🟩 OPCIONES AVANZADAS (A LA DERECHA) -->
+      <div class="card-form mitad datos-adicionales">
+        <h3 class="card-titulo">Opciones Avanzadas</h3>
+        <div class="campo">
+          <label>Material</label>
+          <input formControlName="material" />
+        </div>
+        <div class="campo">
+          <label>Dimensiones</label>
+          <input formControlName="dimensiones" />
+        </div>
+        <div class="campo">
+          <label>Descuento (%)</label>
+          <input formControlName="descuento" type="number" />
+        </div>
+
+        <div class="switches">
+          <label class="switch">
+            <input type="checkbox" formControlName="disponibilidad" />
+            <span class="slider"></span> Disponible
+          </label>
+<br>
+          <label class="switch">
+            <input type="checkbox" formControlName="destacado" />
+            <span class="slider"></span> Destacado
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 🔻 CATEGORÍA E IMAGEN (DEBAJO) -->
+    <div class="card-form">
+      <h3 class="card-titulo">Categoría e Imagen</h3>
+      <div class="campo">
+        <label>Categoría *</label>
+        <input formControlName="categoria" placeholder="Ej: Mesa, Alacena..." />
+      </div>
+      <div class="campo">
+        <label>Imagen *</label>
+        <input type="file" (change)="onFileChange($event)" />
+      </div>
+      <div class="preview" *ngIf="imagenPrevia">
+        <img [src]="imagenPrevia" />
+      </div>
+    </div>
+
+    <!-- BOTONES PRINCIPALES -->
+    <div class="acciones-form">
+      <button type="submit" class="btn-guardar">
+        {{ editando ? 'Actualizar' : 'Crear' }}
+      </button>
+
+      <button type="button" class="btn-limpiar" (click)="reset()">
+        Limpiar
+      </button>
+    </div>
+
+  </form>
+
+  <!-- 🔥 LISTA DE PRODUCTOS (RESTAURADA Y SIN CAMBIOS) -->
+  <h3 class="subtitulo">Productos Registrados</h3>
+
+  <div class="productos-cards">
+    <div class="producto-card" *ngFor="let p of productos">
+
+      <div class="img-container">
+        <img *ngIf="p.imagen"
+          [src]="'http://localhost/api_proyecto/public/uploads/' + p.imagen" />
+      </div>
+
+      <div class="info-producto">
+        <h4>{{ p.nombre }}</h4>
+        <p>Precio: ${{ p.precio }}</p>
+        <p>Stock: {{ p.stock }}</p>
+      </div>
+
+      <div class="acciones-card">
+        <button class="btn-editar" (click)="editar(p)">✏️ Editar</button>
+        <button class="btn-eliminar" (click)="eliminar(p.id)">🗑️ Eliminar</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

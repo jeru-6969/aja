@@ -1,0 +1,108 @@
+/* Fuente global */
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Encabezado */
+.cart-header {
+  text-align: center;
+  font-size: 2.3rem;
+  font-weight: 700;
+ color: #c28a00 !important;
+   margin-bottom: 40px;
+}
+
+/* Cards de productos */
+.product-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  background: rgba(255, 245, 211, 0.95);
+
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.product-img img {
+  width: 100px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* Info de producto */
+.product-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.product-price {
+  font-size: 0.95rem;
+  color: #16a085;
+  margin-bottom: 10px;
+}
+
+.quantity-input {
+  width: 60px;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  padding: 4px;
+}
+
+/* Acciones */
+.product-actions {
+  min-width: 120px;
+}
+
+.product-actions .subtotal {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+/* Resumen */
+.summary-card {
+   background: linear-gradient(135deg, rgba(255, 245, 211, 0.95), rgba(255, 235, 180, 0.95));
+}
+
+.summary-card h5 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.summary-card p {
+  margin: 5px 0;
+}
+
+.summary-card .total-amount {
+  font-size: 1.3rem;
+  color: #16a085;
+}
+
+.summary-card button {
+  border-radius: 8px;
+  padding: 10px 0;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .product-card {
+    flex-direction: column !important;
+    text-align: center;
+  }
+
+  .product-actions {
+    text-align: center !important;
+    margin-top: 10px;
+  }
+
+  .summary-card {
+    margin-top: 20px;
+  }
+}

@@ -1,0 +1,63 @@
+<section class="contacto-section container my-5">
+  <div class="row g-4 align-items-stretch">
+
+    <!-- FORMULARIO -->
+    <div class="col-md-6 d-flex flex-column">
+      <div class="contact-form flex-fill">
+        <h2>Contacto</h2>
+        <p>Escribinos y nos pondremos en contacto a la brevedad.</p>
+        <form (ngSubmit)="enviarMensaje()">
+
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre*</label>
+            <input type="text" class="form-control" id="nombre" [(ngModel)]="nombre" name="nombre">
+            <div class="text-danger small mt-1" *ngIf="errores.nombre">{{ errores.nombre }}</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email*</label>
+            <input type="email" class="form-control" id="email" [(ngModel)]="email" name="email">
+            <div class="text-danger small mt-1" *ngIf="errores.email">{{ errores.email }}</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="mensaje" class="form-label">Mensaje*</label>
+            <textarea class="form-control" id="mensaje" rows="5" [(ngModel)]="mensaje" name="mensaje"></textarea>
+            <div class="text-danger small mt-1" *ngIf="errores.mensaje">{{ errores.mensaje }}</div>
+          </div>
+
+          <button type="submit" class="btn btn-contacto">Enviar Mensaje</button>
+        </form>
+      </div>
+
+      <!-- BLOQUE CONTACTO RÁPIDO INDEPENDIENTE -->
+      <div class="contacto-rapido mt-4">
+        <h5>Contáctanos también por:</h5>
+        <div class="d-flex align-items-center mb-2">
+          <span class="icono-contacto">📞</span>
+          <span class="info-contacto">2995244309</span>
+        </div>
+        <div class="d-flex align-items-center">
+          <span class="icono-contacto">📧</span>
+          <span class="info-contacto">guidocastillomuebles&#64;gmail.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAPA -->
+    <div class="col-md-6 d-flex">
+      <div class="mapa-container flex-fill">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d21291.32772212237!2d-67.89974055859374!3d-38.945140899999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a7b8e0d8e6a6b7%3A0x5d2d91e850c6e2ab!2sFalucho%20784%2C%20Cipolletti%2C%20R%C3%ADo%20Negro!5e0!3m2!1ses-419!2sar!4v1701080635904!5m2!1ses-419!2sar"
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AVISO CENTRADO -->
+<div class="mensaje-enviado" *ngIf="mensajeEnviado">
+  ¡Mensaje enviado correctamente!
+</div>

@@ -1,0 +1,120 @@
+.quienes-somos-section {
+  padding: 60px 15px;
+}
+
+/* BLOQUE IZQUIERDO */
+.quienes-somos-left {
+  background: linear-gradient(135deg, rgba(255, 245, 211, 0.95), rgba(255, 235, 180, 0.95));
+  padding: 50px 35px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  text-align: justify;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quienes-somos-left:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+}
+
+.quienes-somos-left h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-align: center;
+  color: #444;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.quienes-somos-left .subtitulo {
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.quienes-somos-left p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.quienes-somos-left p strong {
+  color: #333;
+}
+
+/* BLOQUE DERECHO */
+.quienes-somos-right {
+  background: rgba(255, 245, 211, 0.95);
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quienes-somos-right:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+}
+
+.quienes-somos-right h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #444;
+  text-align: center;
+}
+
+.quienes-somos-right ul {
+  list-style: none;
+  padding: 0;
+}
+
+.quienes-somos-right ul li {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 12px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.quienes-somos-right ul li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #ffb400;
+  font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .quienes-somos-left, .quienes-somos-right {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .quienes-somos-left, .quienes-somos-right {
+    padding: 35px 20px;
+  }
+
+  .quienes-somos-left h2 {
+    font-size: 2rem;
+  }
+
+  .quienes-somos-left .subtitulo {
+    font-size: 1.1rem;
+  }
+
+  .quienes-somos-left p,
+  .quienes-somos-right ul li {
+    font-size: 1rem;
+  }
+
+  .quienes-somos-right h3 {
+    font-size: 1.5rem;
+  }
+}

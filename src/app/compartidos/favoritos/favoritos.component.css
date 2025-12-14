@@ -1,0 +1,169 @@
+/* ================= CONTENEDOR ================= */
+.product-list-container {
+  padding: 80px 22px 22px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.titulo-catalogo {
+  font-size: 28px;
+  font-weight: 800;
+  color: #c28a00 !important;
+  text-align: center;
+}
+
+/* ================= GRID ================= */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 330px));
+  gap: 30px;
+  justify-content: center;
+  justify-items: center;
+  margin-top: 30px;
+}
+
+/* ================= CARD ================= */
+.card-new {
+  width: 330px;
+  background: #f7eab8;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+  cursor: pointer;
+  transition: transform .28s, box-shadow .28s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-new:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 18px 48px rgba(0,0,0,0.2);
+}
+
+/* ================= IMG WRAPPER ================= */
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s, filter .4s, opacity .4s;
+}
+
+.card-new:hover .card-img {
+  transform: scale(1.06);
+  filter: brightness(1.03) contrast(1.02);
+}
+
+/* ================= DESTELLO ================= */
+.img-glint {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.25) 50%, transparent 100%);
+  transform: rotate(25deg) translateX(-120%);
+  opacity: 0;
+  transition: transform .9s, opacity .5s;
+  pointer-events: none;
+}
+
+.card-new:hover .img-glint {
+  transform: rotate(25deg) translateX(220%);
+  opacity: 1;
+}
+
+/* ================= CONTENIDO ================= */
+.card-content {
+  padding: 18px;
+  background: #fff2c9;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #352b09;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #555;
+  margin: 8px 0;
+}
+
+.card-price {
+  margin-top: 6px;
+  font-weight: bold;
+  color: #352b09;
+}
+
+/* ================= ACCIONES ================= */
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.btn-card {
+  flex: 1;
+  padding: 10px;
+  background: linear-gradient(45deg, #caa24b, #d3a63f);
+  border: none;
+  color: white;
+  font-weight: 800;
+  border-radius: 8px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s, background .2s;
+}
+
+.btn-card:hover {
+  transform: scale(1.06);
+  background: linear-gradient(45deg, #b68f3f, #c29533);
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+}
+
+.btn-fav {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0;
+  cursor: pointer;
+  outline: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-fav img {
+  width: 36px;
+  height: 36px;
+  transition: transform .18s;
+}
+
+.btn-fav:hover img {
+  transform: scale(1.12);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 520px) {
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+  .card-new {
+    width: 92%;
+  }
+  .card-img {
+    height: 240px;
+  }
+}

@@ -1,0 +1,47 @@
+/* ========================================================= */
+/* === BOTÓN FLOTANTE DE WHATSAPP === */
+/* ========================================================= */
+.whatsapp-float {
+    /* Posición Fija en la pantalla */
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px; /* Separación del borde inferior */
+    right: 30px; /* Separación del borde derecho */
+    
+    /* Estilo del círculo y color de fondo (similar al que tienes) */
+  background-color: #78db6f; /* Un color marrón-dorado, ajusta si es necesario */
+    color: #fff;
+    border-radius: 50px;
+    text-align: center;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+    display: flex; /* Para centrar el ícono */
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1); /* Efecto de zoom al pasar el ratón */
+}
+
+.whatsapp-icon {
+    width: 30px; /* Tamaño del ícono dentro del círculo */
+    height: 30px;
+    filter: brightness(0) invert(1); /* Convierte el ícono a color blanco (asumiendo que el ícono es verde o negro) */
+}
+
+/* Ajuste para móvil: hacerlo un poco más pequeño si es necesario */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+    }
+    .whatsapp-icon {
+        width: 25px;
+        height: 25px;
+    }
+}

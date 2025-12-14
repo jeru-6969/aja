@@ -1,0 +1,104 @@
+/* CONTENEDOR GENERAL */
+.footer-custom {
+  background: #1a1a1a;
+  color: #ffffff;
+  padding: 50px 20px 20px;
+  font-family: "Segoe UI", sans-serif;
+  margin-top: 40px;
+}
+
+/* GRID */
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* TITULOS */
+.footer-title {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.footer-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+  border-left: 4px solid #cccccc;
+  padding-left: 10px;
+}
+
+/* TEXTO */
+.footer-column p {
+  line-height: 1.6;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+/* LISTAS */
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-list li {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+/* LINKS */
+.footer-link {
+  color: #cccccc;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ICONOS DE REDES */
+.footer-social {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-icon img {
+  width: 45px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.social-icon img:hover {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+
+/* COPYRIGHT */
+.footer-copy {
+  text-align: center;
+  padding: 20px 0 0;
+  margin-top: 40px;
+  border-top: 1px solid #333;
+  font-size: 0.85rem;
+  color: #bbbbbb;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .footer-title,
+  .footer-subtitle {
+    text-align: center;
+    border-left: none;
+    padding-left: 0;
+  }
+  .footer-social {
+    justify-content: center;
+  }
+}

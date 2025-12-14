@@ -1,0 +1,75 @@
+<div class="checkout-wrapper">
+
+  <h2 class="checkout-heading">Completar Compra</h2>
+
+  <!-- Mensaje informativo -->
+  <div *ngIf="mensaje" class="info-alert">
+    {{ mensaje }}
+  </div>
+
+  <div *ngIf="productos.length > 0" class="checkout-grid">
+
+    <!-- PRODUCTOS -->
+    <div class="products-column">
+      <div class="product-card" *ngFor="let p of productos">
+        <div class="product-top">
+          <img *ngIf="p.imagen" [src]="'http://localhost/api_proyecto/public/uploads/' + p.imagen" class="product-thumb">
+          <div class="product-info">
+            <strong class="product-title">{{ p.nombre }}</strong>
+            <p class="product-desc">{{ p.descripcion }}</p>
+          </div>
+        </div>
+        <div class="product-bottom">
+          <span>Cantidad: {{ p.cantidad }}</span>
+          <span>Precio: ${{ p.precio_unitario }}</span>
+          <span>Subtotal: <strong>${{ p.subtotal }}</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUMEN + ENVÍO -->
+    <div class="checkout-right">
+      
+      <div class="summary-shipping-wrapper">
+        
+        <div class="summary-panel">
+          <h5 class="panel-title">Resumen de compra</h5>
+          <div class="summary-details">
+            <p>Subtotal: <span>${{ subtotal }}</span></p>
+            <p>Envío: <span>${{ envio }}</span></p>
+            <hr>
+            <p class="total">Total: <span>${{ total }}</span></p>
+          </div>
+        </div>
+
+        <div class="shipping-panel">
+          <h5 class="panel-title">Datos de envío</h5>
+          <input class="input-field" placeholder="Dirección" [(ngModel)]="datos.direccion">
+          <input class="input-field" placeholder="Teléfono" [(ngModel)]="datos.telefono">
+
+          <select class="input-field" [(ngModel)]="datos.metodo_pago">
+            <option value="" disabled selected>Selecciona método de pago</option>
+            <option value="tarjeta">Tarjeta de crédito/débito</option>
+            <option value="mercadopago">Mercado Pago</option>
+            <option value="efectivo">Efectivo</option>
+          </select>
+
+          <button class="confirm-btn"
+                  (click)="finalizarCompra()"
+                  [disabled]="cargando || !datos.direccion || !datos.telefono || !datos.metodo_pago">
+            {{ cargando ? 'Procesando...' : 'Confirmar compra' }}
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Carrito vacío -->
+  <div *ngIf="productos.length === 0" class="empty-alert">
+    Tu carrito está vacío.
+  </div>
+
+</div>

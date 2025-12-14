@@ -1,0 +1,109 @@
+<!-- ========================= -->
+<!-- BARRA SUPERIOR CON TEXTO MÓVIL -->
+<!-- ========================= -->
+<div class="top-bar">
+  <div class="marquee">
+    <span class="blanco">Guido Castillo Muebles</span>&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;
+    <span class="dorado">Trabajando para el éxito</span>&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;
+    <span class="blanco">Guido Castillo Muebles</span>
+  </div>
+</div>
+
+<!-- NAVBAR SIMPLE ESTILO MUESTRARIO -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top custom-nav" style="top: 28px;">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand" routerLink="/inicio">
+      <img id="fotologo" src="/assets/guido.png" alt="Logo" class="logo-nav">
+    </a>
+
+    <!-- Botón mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Contenido -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link nav-item-text" routerLink="/productos" routerLinkActive="active">Productos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-item-text" routerLink="/ofertas" routerLinkActive="active">Ofertas</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-item-text" routerLink="/novedades" routerLinkActive="active">Novedades</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-item-text" routerLink="/contactos" routerLinkActive="active">Contacto</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-item-text" routerLink="/quienes" routerLinkActive="active">Quienes somos?</a>
+        </li>
+
+        <!-- Favoritos -->
+        <li class="nav-item" routerLinkActive="active-icon">
+          <a class="nav-link" routerLink="/favoritos">
+            <img class="icono" src="assets/favorito.png" alt="">
+          </a>
+        </li>
+
+        <!-- CARRITO -->
+        <li class="nav-item" routerLinkActive="active-icon">
+          <a class="nav-link d-flex align-items-center" routerLink="/carrito">
+            <img class="icono" src="assets/carrito.png">
+            <span *ngIf="cantidadProductos > 0">{{ cantidadProductos }}</span>
+          </a>
+        </li>
+
+        <!-- USUARIO -->
+        <li class="nav-item d-flex align-items-center" routerLinkActive="active-icon">
+          <img id="usuarioIcono" class="icono ms-2" matButton [matMenuTriggerFor]="userMenu" routerLink="/perfil"
+            src="assets/usuario.png" alt="Usuario">
+        </li>
+
+      </ul>
+
+      <!-- -------- OPCIONES DERECHA -------- -->
+      <div class="d-flex align-items-center">
+
+        <!-- ADMIN -->
+        <button *ngIf="usuario?.rol === 'admin'" routerLink="/admin" class="btn btn-warning fw-bold me-3 admin-btn">
+          Admin
+        </button>
+
+        <!-- MODO OSCURO -->
+        <label for="toggle" id="label_toggle" class="me-3">
+          <i class="fa-solid fa-moon"></i>
+        </label>
+        <input type="checkbox" id="toggle" (click)="alternarModoOscuro()">
+
+      </div>
+
+    </div>
+
+  </div>
+</nav>
+
+<!-- MENÚ DEL USUARIO -->
+<mat-menu #userMenu="matMenu">
+
+  <ng-container *ngIf="!authService.isLoggedIn(); else loggedMenu">
+    <button mat-menu-item routerLink="/iniciosesion">Iniciar sesión</button>
+    <button mat-menu-item routerLink="/registro">Registrarse</button>
+  </ng-container>
+
+  <ng-template #loggedMenu>
+    <button mat-menu-item routerLink="/compras">Historial de compras</button>
+    <button mat-menu-item (click)="logout()">Cerrar sesión</button>
+  </ng-template>
+
+</mat-menu>

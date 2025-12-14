@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap');
+
+/* ========================= */
+/* === BARRA SUPERIOR --- SCROLLING TEXT === */
+/* ========================= */
+.top-bar {
+  background-color: #523c21; /* marrón oscuro */
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 1001;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  overflow: hidden;
+  height: 28px;
+}
+
+/* Contenedor para el texto que se mueve */
+.top-bar .marquee {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: scroll-left 12s linear infinite;
+}
+
+/* Animación de derecha a izquierda y reinicio */
+@keyframes scroll-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Estilos para las partes del texto */
+.top-bar .blanco {
+  color: #ffffff;
+}
+
+.top-bar .dorado {
+  color: #f7cf6a;
+}
+
+/* ========================= */
+/* === BODY Y NAVBAR === */
+/* ========================= */
+body {
+  padding-top: 68px; /* navbar + top-bar aprox 68px */
+}
+
+/* NAVBAR */
+.custom-nav {
+  background-color: #8d845e;
+  padding: 1rem 2rem;
+  border-bottom: 2px solid #1d065e;
+  display: flex;
+  justify-content: center !important;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* --- TIPOGRAFÍA MEJORADA --- */
+.nav-item-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: rgb(254, 255, 230);
+  letter-spacing: 0.7px;
+  transition: 0.25s ease-in-out;
+  text-shadow: 0px 0px 4px rgba(0,0,0,0.4);
+}
+
+/* --- EFECTO GLOW SUAVE GOLD-WHITE --- */
+.nav-item-text:hover {
+  transform: scale(1.14);
+  color: #ffffff;
+  text-shadow: 0 0 6px #fff, 0 0 12px #f5d78a;
+}
+
+/* --- ITEM ACTIVO (sección actual) --- */
+.nav-item-text.active {
+  color: #ffffff !important;
+  font-weight: 700;
+  transform: scale(1.15);
+  text-shadow: 0 0 8px #fff, 0 0 15px #f7e7b2;
+  border-bottom: 2px solid #fff; /* indicador claro */
+  padding-bottom: 3px;
+}
+
+/* Íconos */
+.icono {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.icono:hover {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 8px #fff6c1);
+}
+
+/* Logo */
+.logo-nav {
+  width: 60px;
+  transition: 0.25s ease;
+}
+
+.logo-nav:hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 10px #fff6c1);
+}
+
+/* Modo oscuro icono */
+#label_toggle i {
+  cursor: pointer;
+  font-size: 22px;
+  color: rgb(254, 255, 230);
+  transition: 0.25s ease;
+}
+
+#label_toggle i:hover {
+  transform: scale(1.25);
+  color: #fff;
+  text-shadow: 0 0 8px #fff, 0 0 16px #f1db94;
+}
+
+/* Admin button */
+.admin-btn:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px #ffffff);
+}
+
+/* Centrado */
+#navbarNav {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100%;
+}
+
+.navbar-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+}
+
+/* Menú desplegable */
+.mat-menu-panel {
+  z-index: 99999 !important;
+}
+
+.cdk-overlay-connected-position-bounding-box {
+  transform: translateY(10px) !important;
+}
+
+/* Ocultar checkbox del toggle de modo oscuro */
+#toggle {
+  display: none;
+}
+
+/* Efecto click suave para nav-items e íconos */
+.nav-item-text,
+.icono,
+#label_toggle i,
+.admin-btn {
+  transition: transform 0.15s ease, filter 0.15s ease, text-shadow 0.15s ease;
+}

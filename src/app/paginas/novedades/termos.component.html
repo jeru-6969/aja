@@ -1,0 +1,121 @@
+<div class="product-list-container" *ngIf="!productoSeleccionado">
+  <h2 class="text-center mb-4 titulo-catalogo">Nuestras novedades</h2>
+
+  <!-- FILTROS -->
+  <div class="filtros-categorias text-center mb-4" *ngIf="categoriasDisponibles.length > 0">
+    <button
+      class="btn-filtro"
+      [class.activo]="categoriaSeleccionada === ''"
+      (click)="seleccionarCategoria('')">
+      Todos
+    </button>
+    <button
+      *ngFor="let cat of categoriasDisponibles"
+      class="btn-filtro"
+      [class.activo]="categoriaSeleccionada === cat"
+      (click)="seleccionarCategoria(cat)">
+      {{ cat }}
+    </button>
+  </div>
+
+  <!-- Spinner -->
+  <div *ngIf="cargando" class="text-center py-5">
+    <div class="spinner-border text-info" role="status"></div>
+    <p class="mt-3">Cargando novedades...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert alert-danger text-center">{{ error }}</div>
+
+  <!-- No hay productos -->
+  <div *ngIf="!cargando && productosFiltrados.length === 0" class="text-center no-productos">
+    <p>No hay novedades en este momento.</p>
+  </div>
+
+  <!-- Cards centradas -->
+  <div class="card-container" *ngIf="!cargando && productosFiltrados.length > 0">
+    <ng-container *ngFor="let producto of productosFiltrados">
+
+      <div class="card-new" (click)="verDetalle(producto)">
+
+        <!-- envoltorio de imagen para overlay/destello -->
+        <div class="card-img-wrap">
+          <img [src]="'http://localhost/api_proyecto/public/uploads/' + producto.imagen"
+               alt="{{ producto.nombre }}" class="card-img"/>
+          <span class="img-glint" aria-hidden="true"></span>
+        </div>
+
+        <div class="card-content">
+          <h3 class="card-title">{{ producto.nombre }}</h3>
+          <p class="card-desc">
+            {{ producto.descripcion | slice:0:60 }}{{ producto.descripcion.length > 60 ? '...' : '' }}
+          </p>
+          <p class="card-price">${{ producto.precio }}</p>
+
+          <!-- Acciones -->
+          <div class="acciones">
+            <button class="btn-card"
+              (click)="agregarAlCarrito(producto); $event.stopPropagation()">
+              Agregar al carrito
+            </button>
+
+            <button class="btn-fav"
+              (click)="toggleFavorito(producto); $event.stopPropagation()">
+              <img src="https://cdn-icons-png.flaticon.com/128/1077/1077035.png" alt="Favorito"
+                [class.activo]="favoritos.has(producto.id)" />
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </ng-container>
+  </div>
+</div>
+
+<!-- FICHA DE PRODUCTO -->
+<article *ngIf="productoSeleccionado" class="ficha-producto-v2">
+
+  <header class="ficha-header-v2">
+    <button class="volver" (click)="volverAlCatalogo()">← Volver</button>
+  </header>
+
+  <section class="ficha-top">
+
+    <div class="ficha-imagen-v2">
+      <img [src]="'http://localhost/api_proyecto/public/uploads/' + productoSeleccionado.imagen"
+           alt="{{ productoSeleccionado.nombre }}" />
+    </div>
+
+    <div class="ficha-info-derecha">
+      <h1 class="titulo-detalle">{{ productoSeleccionado.nombre }}</h1>
+
+      <p class="texto-descripcion">{{ productoSeleccionado.descripcion }}</p>
+
+      <div class="precio-box">
+        <p class="precio-final">${{ productoSeleccionado.precio }}</p>
+        <p class="cuotas">
+          Hasta 3 cuotas sin interés de
+          <strong>${{ (productoSeleccionado.precio / 3) | number:'1.0-0' }}</strong>
+        </p>
+
+        <button class="btn comprar comprar-anim"
+                (click)="agregarAlCarrito(productoSeleccionado); volverAlCatalogo()">
+          🛒 Comprar ahora
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="ficha-datos-v2">
+    <h3>Detalles del Producto</h3>
+    <ul>
+      <li><strong>Categoría:</strong> {{ productoSeleccionado.categoria }}</li>
+      <li><strong>Material:</strong> {{ productoSeleccionado.material || '—' }}</li>
+      <li><strong>Dimensiones:</strong> {{ productoSeleccionado.dimensiones || '—' }}</li>
+      <li><strong>Stock:</strong> {{ productoSeleccionado.stock }}</li>
+    </ul>
+  </section>
+
+</article>

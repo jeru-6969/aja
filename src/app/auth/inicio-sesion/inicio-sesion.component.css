@@ -1,0 +1,128 @@
+/* Contenedor general más grande y llamativo */
+.login-container {
+  max-width: 500px;
+  margin: 70px auto;
+  background: linear-gradient(145deg, #ffffff, #e0f7fa);
+  padding: 50px 40px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2), 0 0 0 5px rgba(0, 123, 255, 0.05);
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  transition: transform 0.3s;
+}
+
+.login-container:hover {
+  transform: translateY(-5px);
+}
+
+.login-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 40px;
+    color: #c28a00 !important;
+
+}
+
+/* Inputs con efecto flotante y gradiente suave */
+.input-group {
+  position: relative;
+  margin-bottom: 30px;
+  
+}
+
+.input-group input {
+  width: 100%;
+  padding: 16px 14px;
+  border: 1.8px solid #bbb;
+  border-radius: 12px;
+  outline: none;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: linear-gradient(90deg, #ffffff, #f1faff);
+}
+
+.input-group label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #777;
+  font-size: 15px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: #0d47a1;
+  background: #ffffff;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -12px;
+  font-size: 13px;
+  color: #c28a00 !important;
+  background: #e0f7fa;
+  padding: 0 6px;
+}
+
+/* Botón grande y llamativo con animación */
+.button-container {
+  text-align: center;
+}
+
+.button-container button {
+  background: linear-gradient(45deg, #e46f41, #addb56);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 15px 50px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 20px rgba(25, 118, 210, 0.4);
+}
+
+.button-container button:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 10px 25px rgba(25, 118, 210, 0.5);
+}
+
+/* Mensaje de error */
+.error-msg {
+  color: #e53935;
+  text-align: center;
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+/* Registro */
+.register-link {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.register-link a {
+  color: #c28a00 !important;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.register-link a:hover {
+  color: #1976d2;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .login-container {
+    padding: 40px 25px;
+  }
+
+  .button-container button {
+    width: 100%;
+  }
+}
